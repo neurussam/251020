@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학생 출석부</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 학생 출석부</h1>
+            <p class="date" id="currentDate"></p>
+        </header>
+
+        <div class="add-student-section">
+            <h2>학생 추가</h2>
+            <div class="input-group">
+                <input type="text" id="studentName" placeholder="학생 이름을 입력하세요">
+                <button onclick="addStudent()" class="btn-add">추가</button>
+            </div>
+        </div>
+
+        <div class="attendance-section">
+            <h2>출석 현황</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">전체 학생</span>
+                    <span class="stat-value" id="totalStudents">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">출석</span>
+                    <span class="stat-value present" id="presentCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">결석</span>
+                    <span class="stat-value absent" id="absentCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">지각</span>
+                    <span class="stat-value late" id="lateCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="student-list-section">
+            <h2>학생 명단</h2>
+            <div class="controls">
+                <button onclick="resetAll()" class="btn-reset">전체 초기화</button>
+                <button onclick="markAllPresent()" class="btn-all-present">전체 출석 처리</button>
+            </div>
+            <div id="studentList" class="student-list">
+                <p class="empty-message">등록된 학생이 없습니다. 학생을 추가해주세요.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
